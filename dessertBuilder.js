@@ -1,0 +1,240 @@
+/**
+ * AROCENA A LA MESA — Configurador Interactivo "Crea tu propia obra" (PRD §4.6)
+ * Demostración visual interactiva (no constituye un pedido real).
+ * Disponible únicamente para las cenas que contemplan esta actividad.
+ */
+
+export const DESSERT_OPTIONS = {
+  base: {
+    label: 'Base de postre',
+    hint: 'Elige 1 soporte estructural',
+    multi: false,
+    items: [
+      {
+        id: 'panna-cotta',
+        name: 'Panna cotta de vainilla',
+        note: 'Superficie marfil sedosa',
+        color: '#EFE9DC',
+        rim: '#D7C5A5',
+        shape: 'dome',
+        artTerm: 'un volumen monocromo en marfil',
+      },
+      {
+        id: 'cacao-mousse',
+        name: 'Domo de cacao 70%',
+        note: 'Oscuridad aterciopelada',
+        color: '#2B1F1D',
+        rim: '#54242C',
+        shape: 'obsidian',
+        artTerm: 'un monolito oscuro de cacao',
+      },
+      {
+        id: 'pavlova',
+        name: 'Pavlova crujiente',
+        note: 'Nube escultórica ligera',
+        color: '#F6F2EA',
+        rim: '#D8CFC0',
+        shape: 'cloud',
+        artTerm: 'una escultura aérea de merengue',
+      },
+      {
+        id: 'bizcocho-oliva',
+        name: 'Bizcocho de oliva y cítricos',
+        note: 'Miga cálida en tono arena',
+        color: '#C8B489',
+        rim: '#8F8962',
+        shape: 'rectangle',
+        artTerm: 'un plano arquitectónico en tono arena',
+      },
+    ],
+  },
+  fruits: {
+    label: 'Frutas de estación',
+    hint: 'Puedes combinar varias',
+    multi: true,
+    items: [
+      {
+        id: 'higos',
+        name: 'Higos negros rostizados',
+        note: 'Profundidad borgoña',
+        color: '#632635',
+        accent: '#B55D6E',
+        artTerm: 'acentos oscuros de higo',
+      },
+      {
+        id: 'frutos-rojos',
+        name: 'Zarzamoras y frambuesas',
+        note: 'Contraste carmín',
+        color: '#7A1F33',
+        accent: '#B53852',
+        artTerm: 'puntos vibrantes de frutos rojos',
+      },
+      {
+        id: 'citricos',
+        name: 'Supremas de naranja sanguina',
+        note: 'Luminosidad translúcida',
+        color: '#C8523B',
+        accent: '#E5955D',
+        artTerm: 'destellos cítricos cálidos',
+      },
+      {
+        id: 'pera-dorada',
+        name: 'Láminas de pera pochada',
+        note: 'Delicadeza ámbar',
+        color: '#D5B278',
+        accent: '#F0DCB3',
+        artTerm: 'láminas traslúcidas de pera',
+      },
+    ],
+  },
+  sauces: {
+    label: 'Salsas y pinceladas',
+    hint: 'Elige 1 trazo principal',
+    multi: false,
+    items: [
+      {
+        id: 'jamaica-vino',
+        name: 'Reducción de jamaica y borgoña',
+        note: 'Pincelada expresiva #54242C',
+        color: '#54242C',
+        artTerm: 'una pincelada borgoña de jamaica',
+      },
+      {
+        id: 'maracuya',
+        name: 'Coulis de maracuyá y azafrán',
+        note: 'Trazo dorado luminoso',
+        color: '#D29A38',
+        artTerm: 'un trazo luminoso de maracuyá',
+      },
+      {
+        id: 'oliva-hierbas',
+        name: 'Aceite verde de hierbas y pistache',
+        note: 'Gotas botánicas oliva',
+        color: '#7E8457',
+        artTerm: 'gotas botánicas en clave oliva',
+      },
+      {
+        id: 'cacao-mezquite',
+        name: 'Salsa tibia de cacao y mezquite',
+        note: 'Trazo profundo carbón',
+        color: '#2F211D',
+        artTerm: 'un gesto lineal de cacao ahumado',
+      },
+    ],
+  },
+  flowers: {
+    label: 'Flores comestibles',
+    hint: 'Puedes combinar varias',
+    multi: true,
+    items: [
+      {
+        id: 'cempasuchil',
+        name: 'Pétalos de cempasúchil',
+        note: 'Matiz ocre y memoria',
+        color: '#DE822C',
+        artTerm: 'pétalos de cempasúchil',
+      },
+      {
+        id: 'pensamiento',
+        name: 'Flores de pensamiento',
+        note: 'Toque pictórico violeta-marfil',
+        color: '#7A5B82',
+        artTerm: 'flores de pensamiento',
+      },
+      {
+        id: 'lavanda',
+        name: 'Brotes de lavanda fresca',
+        note: 'Aroma impresionista',
+        color: '#9C8BB8',
+        artTerm: 'brotes aromáticos de lavanda',
+      },
+      {
+        id: 'azahar',
+        name: 'Flor blanca de azahar',
+        note: 'Pureza luminosa',
+        color: '#F4F1EA',
+        artTerm: 'delicadas flores de azahar',
+      },
+    ],
+  },
+  textures: {
+    label: 'Texturas',
+    hint: 'Puedes combinar varias',
+    multi: true,
+    items: [
+      {
+        id: 'tierra-cacao',
+        name: 'Tierra crujiente de cacao',
+        note: 'Contraste mineral oscuro',
+        color: '#3A2E2A',
+        artTerm: 'tierra mineral de cacao',
+      },
+      {
+        id: 'praline-nuez',
+        name: 'Praliné de nuez lagunera',
+        note: 'Crocante regional',
+        color: '#B88D5A',
+        artTerm: 'crocante de nuez de La Laguna',
+      },
+      {
+        id: 'polvo-pistache',
+        name: 'Polvo de pistache verde oliva',
+        note: 'Textura aterciopelada',
+        color: '#999768',
+        artTerm: 'polvo aterciopelado de pistache',
+      },
+      {
+        id: 'perlas-citricas',
+        name: 'Perlas cítricas translúcidas',
+        note: 'Estallido fresco',
+        color: '#E7CA74',
+        artTerm: 'esferificaciones cítricas',
+      },
+    ],
+  },
+  decor: {
+    label: 'Elementos decorativos',
+    hint: 'Elige 1 remate escultórico',
+    multi: false,
+    items: [
+      {
+        id: 'tuile-carbon',
+        name: 'Tuile geométrica de carbón',
+        note: 'Arista arquitectónica negra',
+        color: '#1F1E1E',
+        artTerm: 'una lámina geométrica de carbón vegetal',
+      },
+      {
+        id: 'oro-comestible',
+        name: 'Lámina de oro comestible',
+        note: 'Destello dorado sutil',
+        color: '#D4AF37',
+        artTerm: 'un destello contenido de hoja de oro',
+      },
+      {
+        id: 'cristal-azucar',
+        name: 'Velo de azúcar soplada',
+        note: 'Transparencia de vidrio',
+        color: '#E9E5DC',
+        artTerm: 'un velo translúcido de caramelo cristal',
+      },
+      {
+        id: 'ramita-romero',
+        name: 'Brote minimalista de romero',
+        note: 'Línea orgánica aromática',
+        color: '#6E7A56',
+        artTerm: 'un trazo orgánico de romero fresco',
+      },
+    ],
+  },
+};
+
+export const DEFAULT_DESSERT_STATE = {
+  editionId: 'ed-02-contemporaneo',
+  base: 'panna-cotta',
+  fruits: ['higos', 'citricos'],
+  sauce: 'jamaica-vino',
+  flowers: ['azahar'],
+  textures: ['praline-nuez'],
+  decor: 'tuile-carbon',
+};
