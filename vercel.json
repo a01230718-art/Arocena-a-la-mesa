@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/css/:file", "destination": "/:file" },
+    { "source": "/js/:file", "destination": "/:file" },
+    { "source": "/assets/images/menu/:file", "destination": "/:file" },
+    { "source": "/assets/images/:file", "destination": "/:file" }
+  ],
   "headers": [
     {
       "source": "/assets/images/(.*)",
