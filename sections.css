@@ -1,0 +1,1999 @@
+/* ============================================================================
+   AROCENA A LA MESA — Arquitectura Visual Contemporánea por Sección (v2)
+   Scrollytelling Apple × 7 Paintings × Faena × Google Arts & Culture × Sketch
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   NAVEGACIÓN FLOTANTE MINIMALISTA
+   ---------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding: 1.1rem 0;
+  pointer-events: none;
+}
+
+.nav-shell {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 15, 15, 0.42);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background-color var(--t-base) var(--ease-expo),
+    border-color var(--t-base) ease,
+    box-shadow var(--t-base) ease;
+}
+
+.site-header.is-scrolled .nav-shell {
+  background-color: rgba(15, 15, 15, 0.84);
+  border-color: rgba(244, 241, 234, 0.18);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Identidad gráfica reconocible: AROCENA | a la mesa */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-ivory-bright);
+  white-space: nowrap;
+}
+
+.brand-lockup__main {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.brand-lockup__divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--color-sand);
+  opacity: 0.65;
+}
+
+.brand-lockup__accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1;
+  color: var(--color-sand);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(244, 241, 234, 0.78);
+  transition: color var(--t-fast) ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: #ffffff;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(244, 241, 234, 0.25);
+  background: rgba(244, 241, 234, 0.08);
+  color: var(--color-ivory-bright);
+  font-family: var(--font-cond);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Menú móvil fullscreen */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background-color: var(--color-charcoal-deep);
+  padding: 5.5rem var(--gutter) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity var(--t-base) var(--ease-expo), transform var(--t-base) var(--ease-expo);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-drawer__close {
+  position: absolute;
+  top: 1.25rem;
+  right: var(--gutter);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-dark-strong);
+  background: transparent;
+  color: var(--color-ivory-bright);
+  font-family: var(--font-cond);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mobile-drawer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-drawer__links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--hairline-dark);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.65rem;
+  letter-spacing: -0.03em;
+  color: var(--color-ivory-bright);
+}
+
+.mobile-drawer__links span {
+  font-family: var(--font-cond);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: var(--color-sand);
+}
+
+/* ----------------------------------------------------------------------------
+   00 · HERO CINEMATOGRÁFICO CON SCROLLYTELLING GASTRONÓMICO (APPLE × 7 PAINTINGS)
+   ---------------------------------------------------------------------------- */
+.hero-story {
+  position: relative;
+  height: 235vh;
+  background-color: var(--color-charcoal-deep);
+  --hero-p: 0;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-charcoal-deep);
+}
+
+/* Capas visuales gastronómicas (cero salones con mesas largas) */
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.hero-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-layer--dish img {
+  object-position: center 48%;
+  filter: contrast(1.06) saturate(1.05);
+}
+
+.hero-layer--gesture {
+  opacity: 0;
+}
+
+.hero-layer--gesture img {
+  object-position: center 42%;
+  filter: contrast(1.08) saturate(0.98);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(15, 15, 15, 0.14) 0%, rgba(15, 15, 15, 0.78) 85%),
+    linear-gradient(180deg, rgba(15, 15, 15, 0.62) 0%, rgba(15, 15, 15, 0.12) 40%, rgba(15, 15, 15, 0.88) 100%);
+  pointer-events: none;
+}
+
+/* Hotspots sensoriales que emergen sobre el platillo en la Escena 02 */
+.hero-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-expo);
+}
+
+.hero-hotspot {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 15, 15, 0.72);
+  border: 1px solid rgba(244, 241, 234, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-ivory-bright);
+  transform: translateY(10px);
+  transition: transform 520ms var(--ease-expo);
+}
+
+.hero-hotspots.is-active .hero-hotspot {
+  transform: translateY(0);
+}
+
+.hero-hotspot__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(244, 241, 234, 0.18);
+  flex-shrink: 0;
+}
+
+.hero-hotspot__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hero-hotspot__text strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.hero-hotspot__text span {
+  font-family: var(--font-cond);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.hotspot-1 { top: 24%; left: 12%; }
+.hotspot-2 { top: 28%; right: 13%; }
+.hotspot-3 { bottom: 26%; left: 15%; }
+.hotspot-4 { bottom: 24%; right: 14%; }
+
+/* Escenas narrativas del Hero */
+.hero-beats {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.hero-beat {
+  position: absolute;
+  inset-inline: var(--gutter);
+  max-width: 1120px;
+  margin-inline: auto;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  pointer-events: none;
+  transition:
+    opacity 460ms var(--ease-expo),
+    transform 620ms var(--ease-expo);
+}
+
+.hero-beat.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.hero-wordmark {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 11vw, 9.2rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: #ffffff;
+  text-transform: uppercase;
+  animation: heroTitleIn 1.1s var(--ease-expo) both;
+}
+
+.hero-wordmark__sub {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7.6vw, 6.2rem);
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--color-sand);
+  margin-top: 0.08em;
+}
+
+@keyframes heroTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    letter-spacing: -0.02em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.055em;
+  }
+}
+
+.hero-intro-desc {
+  margin: 1.45rem auto 0;
+  max-width: 48ch;
+  font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.hero-beat-title {
+  margin: 0.6rem auto 0;
+  max-width: 16ch;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5.8vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  color: #ffffff;
+}
+
+.hero-beat-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-sand);
+}
+
+.hero-beat-sub {
+  margin: 1.15rem auto 0;
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+  color: rgba(244, 241, 234, 0.82);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.85rem;
+}
+
+/* Indicador vertical discreto de escenas (refleja navegación vertical, sin texto de instrucción) */
+.hero-scene-rail {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 15, 15, 0.48);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.hero-scene-dot {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: rgba(244, 241, 234, 0.55);
+  font-family: var(--font-cond);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all var(--t-fast) ease;
+}
+
+.hero-scene-dot.is-active {
+  background-color: var(--color-ivory-bright);
+  color: var(--color-charcoal);
+}
+
+/* ----------------------------------------------------------------------------
+   01 · EL CONCEPTO — MANIFIESTO + TRÍPTICO FOTOGRÁFICO EXPANDIBLE
+   ---------------------------------------------------------------------------- */
+.concept-manifesto {
+  max-width: 18ch;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 5.6vw, 4.9rem);
+  line-height: 0.99;
+  letter-spacing: -0.044em;
+  color: var(--color-charcoal);
+}
+
+.concept-manifesto em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-burgundy);
+  font-size: 1.12em;
+}
+
+.triptych {
+  display: flex;
+  gap: 1rem;
+  min-height: 520px;
+}
+
+.triptych-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  color: #ffffff;
+  cursor: pointer;
+  transition: flex var(--t-slow) var(--ease-expo);
+  background-color: var(--color-charcoal);
+}
+
+.triptych-panel:hover,
+.triptych-panel.is-expanded {
+  flex: 1.85 1 0;
+}
+
+.triptych-panel__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-expo), filter 600ms ease;
+}
+
+.triptych-panel:hover .triptych-panel__img,
+.triptych-panel.is-expanded .triptych-panel__img {
+  transform: scale(1.06);
+}
+
+.triptych-panel__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.14) 0%, rgba(15, 15, 15, 0.32) 45%, rgba(15, 15, 15, 0.92) 100%);
+}
+
+.triptych-panel__top {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.triptych-panel__num {
+  font-family: var(--font-cond);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-sand);
+}
+
+.triptych-panel__content {
+  position: relative;
+  z-index: 2;
+}
+
+.triptych-panel__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.triptych-panel__desc {
+  margin: 0.65rem 0 1.15rem;
+  max-width: 34ch;
+  font-size: 0.92rem;
+  color: rgba(244, 241, 234, 0.82);
+}
+
+.triptych-panel__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-cond);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+/* ----------------------------------------------------------------------------
+   02 · EDICIONES — MURO ASIMÉTRICO DE EXPOSICIONES TEMPORALES
+   ---------------------------------------------------------------------------- */
+.filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-dark);
+  background: rgba(244, 241, 234, 0.04);
+  color: var(--text-light-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease-expo);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-sand);
+  color: #ffffff;
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-ivory-bright);
+  color: var(--color-charcoal);
+  border-color: var(--color-ivory-bright);
+}
+
+.filter-count {
+  font-family: var(--font-cond);
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+/* Galería asimétrica tipo museo contemporáneo */
+.exhibition-wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.exhibition-poster {
+  position: relative;
+  grid-column: span 4;
+  min-height: 460px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: var(--edition-surface, #1d1c1b);
+  cursor: pointer;
+  transition: transform var(--t-base) var(--ease-expo), box-shadow var(--t-base) ease;
+}
+
+.exhibition-poster.span-hero-wide {
+  grid-column: span 8;
+  min-height: 540px;
+}
+
+.exhibition-poster.span-tall {
+  grid-column: span 4;
+  min-height: 540px;
+}
+
+.exhibition-poster.span-wide {
+  grid-column: span 8;
+  min-height: 450px;
+}
+
+.exhibition-poster:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-float);
+}
+
+.exhibition-poster__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.exhibition-poster__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-expo);
+}
+
+.exhibition-poster:hover .exhibition-poster__media img {
+  transform: scale(1.07);
+}
+
+.exhibition-poster__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(15, 15, 15, 0.34) 0%, rgba(15, 15, 15, 0.24) 32%, rgba(15, 15, 15, 0.72) 58%, rgba(15, 15, 15, 0.96) 94%),
+    linear-gradient(135deg, transparent 52%, color-mix(in srgb, var(--edition-accent, #54242C) 34%, transparent));
+}
+
+.exhibition-poster__top {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exhibition-poster__num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--edition-accent, var(--color-burgundy));
+  color: #ffffff;
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.exhibition-poster__body {
+  position: relative;
+  z-index: 2;
+  padding: 5.5rem clamp(1.35rem, 2.5vw, 2.15rem) clamp(1.35rem, 2.5vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.exhibition-poster__theme {
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.exhibition-poster__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+  color: #ffffff;
+}
+
+.exhibition-poster__desc {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.9rem;
+  color: rgba(244, 241, 234, 0.8);
+}
+
+.exhibition-poster__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  margin-top: 0.35rem;
+  font-family: var(--font-cond);
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.exhibition-poster__meta span::after {
+  content: '·';
+  margin-left: 1rem;
+  opacity: 0.45;
+}
+
+.exhibition-poster__meta span:last-child::after {
+  content: none;
+}
+
+.exhibition-poster__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+/* ----------------------------------------------------------------------------
+   03 · CREA TU OBRA — LABORATORIO CREATIVO GASTRONÓMICO (SIN CARA DE FORMULARIO)
+   ---------------------------------------------------------------------------- */
+.lab-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.lab-stage {
+  position: sticky;
+  top: 5.5rem;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--lab-glow, #54242C) 30%, transparent), transparent 64%),
+    #131211;
+  color: var(--color-ivory-bright);
+  padding: clamp(1.25rem, 2.8vw, 2.25rem);
+  box-shadow: var(--shadow-float);
+  transition: background 600ms ease;
+}
+
+.lab-stage__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.lab-edition-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.lab-edition-pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-dark-strong);
+  background: rgba(244, 241, 234, 0.04);
+  color: var(--text-light-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--t-fast) ease;
+}
+
+.lab-edition-pill.is-active {
+  background-color: var(--color-ivory-bright);
+  border-color: var(--color-ivory-bright);
+  color: var(--color-charcoal);
+}
+
+.lab-plate-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 1.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.dessert-plate-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.65));
+}
+
+.dessert-plate-svg .plate-layer {
+  transition: opacity 380ms var(--ease-expo), transform 420ms var(--ease-expo);
+  transform-origin: center;
+}
+
+/* Barra cromática viva tipo Google Arts & Culture */
+.lab-palette-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(244, 241, 234, 0.06);
+  margin-bottom: 1.15rem;
+}
+
+.lab-palette-bar__label {
+  font-family: var(--font-cond);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.lab-palette-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lab-palette-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  transition: transform var(--t-fast) var(--ease-expo);
+}
+
+.lab-palette-dot:hover {
+  transform: scale(1.25);
+}
+
+.lab-placard__title {
+  margin: 0.35rem 0 0.45rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  color: #ffffff;
+}
+
+.lab-placard__story {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-light-muted);
+  line-height: 1.55;
+}
+
+/* Bandeja interactiva de ingredientes por pestañas */
+.lab-controls {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lab-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-light-strong);
+  background-color: rgba(255, 255, 255, 0.55);
+  color: var(--color-charcoal);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease-expo);
+}
+
+.lab-tab:hover {
+  border-color: var(--color-burgundy);
+}
+
+.lab-tab.is-active {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-ivory-bright);
+}
+
+.lab-tab__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(23, 23, 23, 0.12);
+  font-family: var(--font-cond);
+  font-size: 0.72rem;
+}
+
+.lab-tab.is-active .lab-tab__count {
+  background-color: var(--color-sand);
+  color: var(--color-charcoal);
+}
+
+.lab-tray {
+  background-color: var(--color-ivory-bright);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.lab-tray__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.lab-tray__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.lab-tray__hint {
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.lab-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.lab-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  background-color: var(--color-ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease-expo);
+}
+
+.lab-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(84, 36, 44, 0.35);
+}
+
+.lab-tile.is-selected {
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory-bright);
+  border-color: var(--color-charcoal);
+  box-shadow: 0 12px 26px rgba(23, 23, 23, 0.18);
+}
+
+.lab-droplet {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 14%;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.lab-tile__name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lab-tile__note {
+  display: block;
+  font-size: 0.76rem;
+  opacity: 0.72;
+  margin-top: 0.18rem;
+}
+
+.lab-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lab-chip {
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(23, 23, 23, 0.08);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ----------------------------------------------------------------------------
+   04 · CHEFS INVITADOS — LOOKBOOK EDITORIAL (FONDO MARFIL BRILLANTE)
+   ---------------------------------------------------------------------------- */
+.chefs-lookbook {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+
+.chef-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.chef-feature:nth-child(2) {
+  transform: translateY(24px);
+}
+
+.chef-feature__frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-charcoal);
+}
+
+.chef-feature__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms var(--ease-expo);
+}
+
+.chef-feature:hover .chef-feature__frame img {
+  transform: scale(1.05);
+}
+
+.chef-feature__stamp {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+
+.chef-feature__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chef-feature__project {
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.chef-feature__name {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+
+.chef-feature__specialty {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-olive-deep);
+}
+
+.chef-feature__quote {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-dark-muted);
+}
+
+.chef-feature__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.chef-feature__tag {
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(23, 23, 23, 0.06);
+  font-size: 0.76rem;
+  color: var(--color-charcoal);
+}
+
+/* ----------------------------------------------------------------------------
+   05 · TEMPORADAS — ESCENARIO CROMÁTICO INTERACTIVO (FAENA × SKETCH)
+   ---------------------------------------------------------------------------- */
+.seasons-stage {
+  background-color: var(--season-bg, #2C1810);
+  color: #ffffff;
+  transition: background-color 650ms var(--ease-expo);
+}
+
+.seasons-interactive {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.seasons-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.season-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.35rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(244, 241, 234, 0.52);
+  transition: color var(--t-fast) ease, padding-left var(--t-base) var(--ease-expo);
+}
+
+.season-row:first-child {
+  border-top: 1px solid rgba(244, 241, 234, 0.16);
+}
+
+.season-row:hover,
+.season-row.is-active {
+  color: #ffffff;
+  padding-left: 0.85rem;
+}
+
+.season-row__title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.1vw, 2.55rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.season-row.is-active .season-row__title {
+  color: var(--season-accent, var(--color-sand));
+}
+
+.season-row__calendar {
+  font-family: var(--font-cond);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.season-showcase {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-float);
+}
+
+.season-showcase__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.season-showcase__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease-expo);
+}
+
+.season-showcase__body {
+  padding: 1.75rem;
+}
+
+.season-showcase__tagline {
+  margin: 0.45rem 0 0.65rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: var(--season-accent, var(--color-sand));
+}
+
+.season-showcase__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  color: rgba(244, 241, 234, 0.82);
+}
+
+/* ----------------------------------------------------------------------------
+   06 · EL ESPACIO — COLLAGE CONCEPTUAL ARQUITECTURA × ARTE × MESA
+   ---------------------------------------------------------------------------- */
+.space-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.space-collage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: 260px 230px;
+  gap: 1rem;
+}
+
+.collage-tile {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-charcoal-elevated);
+}
+
+.collage-tile--tall {
+  grid-row: 1 / 3;
+}
+
+.collage-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms var(--ease-expo);
+}
+
+.collage-tile:hover img {
+  transform: scale(1.05);
+}
+
+.collage-tile__caption {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.space-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 1.65rem;
+}
+
+.space-pillar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.space-pillar__num {
+  font-family: var(--font-cond);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-sand);
+  letter-spacing: 0.1em;
+}
+
+.space-pillar h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.space-pillar p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-light-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   07 · VISIÓN — LÍNEA DE PROGRESO ANIMADA CON EL SCROLL (ESCRITORIO Y MÓVIL)
+   ---------------------------------------------------------------------------- */
+.vision-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  padding-top: 2rem;
+  --vision-p: 0;
+}
+
+.vision-timeline__track {
+  position: absolute;
+  top: 2.45rem;
+  left: 8px;
+  right: calc(33.333% - 14px);
+  height: 2px;
+  background-color: rgba(23, 23, 23, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.vision-timeline__fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-burgundy) 0%, #8B263B 65%, var(--color-olive-deep) 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--vision-p, 0));
+  will-change: transform;
+}
+
+.timeline-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  opacity: 0.45;
+  transform: translateY(10px);
+  transition:
+    opacity 480ms var(--ease-expo),
+    transform 520ms var(--ease-expo);
+}
+
+.timeline-node.is-reached {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-node__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-ivory);
+  border: 2.5px solid rgba(23, 23, 23, 0.25);
+  box-shadow: 0 0 0 0 rgba(84, 36, 44, 0);
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 2;
+  transition:
+    background-color 380ms var(--ease-expo),
+    border-color 380ms var(--ease-expo),
+    box-shadow 480ms var(--ease-expo),
+    transform 380ms var(--ease-expo);
+}
+
+.timeline-node.is-reached .timeline-node__dot {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  box-shadow: 0 0 0 7px rgba(84, 36, 44, 0.14);
+  transform: scale(1.12);
+}
+
+.timeline-node__step {
+  font-family: var(--font-cond);
+  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-weight: 600;
+  line-height: 0.9;
+  color: rgba(23, 23, 23, 0.16);
+  transition: color 460ms var(--ease-expo);
+}
+
+.timeline-node.is-reached .timeline-node__step {
+  color: var(--color-burgundy);
+}
+
+.timeline-node__phase {
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dark-muted);
+  transition: color 420ms ease;
+}
+
+.timeline-node.is-reached .timeline-node__phase {
+  color: var(--color-burgundy);
+}
+
+.timeline-node__title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.timeline-node__desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-dark-muted);
+}
+
+.ops-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline-light);
+}
+
+.ops-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ivory-bright);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+.ops-pill span {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-burgundy);
+}
+
+/* ----------------------------------------------------------------------------
+   08 · REGISTRO DE INTERÉS — FORMULARIO MINIMALISTA + PASE DE EXPOSICIÓN
+   ---------------------------------------------------------------------------- */
+.booking-modern {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.minimal-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.m-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.m-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.m-field label {
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.m-field input,
+.m-field select,
+.m-field textarea {
+  width: 100%;
+  padding: 0.78rem 0.2rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline-dark-strong);
+  border-radius: 0;
+  color: #ffffff;
+  font-size: 0.98rem;
+  transition: border-color var(--t-fast) ease;
+}
+
+.m-field select option {
+  background-color: var(--color-charcoal);
+  color: #ffffff;
+}
+
+.m-field input::placeholder,
+.m-field textarea::placeholder {
+  color: rgba(244, 241, 234, 0.35);
+}
+
+.m-field input:focus,
+.m-field select:focus,
+.m-field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-sand);
+}
+
+.guest-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-dark-strong);
+  width: fit-content;
+}
+
+.guest-stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(244, 241, 234, 0.1);
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease;
+}
+
+.guest-stepper button:hover {
+  background-color: var(--color-sand);
+  color: var(--color-charcoal);
+}
+
+.guest-stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Tarjeta tipo Pase de Exposición Cultural */
+.exhibition-pass {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #252220 0%, #161514 100%);
+  border: 1px solid var(--hairline-dark);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+}
+
+.exhibition-pass__banner {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+}
+
+.exhibition-pass__banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exhibition-pass__banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.25), rgba(22, 21, 20, 0.96));
+}
+
+.exhibition-pass__head {
+  position: relative;
+  z-index: 2;
+  margin-top: -3.25rem;
+  padding: 0 1.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.exhibition-pass__title {
+  margin: 0.35rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.exhibition-pass__body {
+  padding: 1.25rem 1.75rem 1.75rem;
+  border-top: 1px dashed var(--hairline-dark-strong);
+}
+
+.pass-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+
+.pass-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.pass-row span {
+  color: var(--text-light-muted);
+}
+
+.pass-row strong {
+  text-align: right;
+  font-weight: 600;
+}
+
+.pass-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid var(--hairline-dark);
+  border-bottom: 1px solid var(--hairline-dark);
+  margin-bottom: 1.15rem;
+}
+
+.pass-total__label {
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.pass-total__val {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.1rem;
+  color: var(--color-sand);
+}
+
+.pass-includes {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--text-light-muted);
+}
+
+.pass-includes li + li {
+  margin-top: 0.3rem;
+}
+
+.booking-confirmation {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(166, 160, 120, 0.14);
+  border: 1px solid rgba(215, 197, 165, 0.35);
+}
+
+.booking-confirmation h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--color-sand);
+}
+
+.booking-confirmation p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-ivory-bright);
+}
+
+/* ----------------------------------------------------------------------------
+   FOOTER CONTEMPORÁNEO
+   ---------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-charcoal-deep);
+  color: var(--text-light);
+  padding: 4.25rem 0 2.5rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.footer-big {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.footer-big em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-sand);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.86rem;
+  color: var(--text-light-muted);
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.5rem;
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   MOBILE FIRST & COMPOSICIONES ESPECÍFICAS PARA CELULAR
+   ---------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .nav-links,
+  .nav-right .btn-nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .lab-shell,
+  .seasons-interactive,
+  .space-grid,
+  .booking-modern {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-stage {
+    position: static;
+  }
+
+  .exhibition-poster,
+  .exhibition-poster.span-hero-wide,
+  .exhibition-poster.span-tall,
+  .exhibition-poster.span-wide {
+    grid-column: span 6;
+    min-height: 430px;
+  }
+
+  .chefs-lookbook {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chef-feature:nth-child(2) {
+    transform: none;
+  }
+
+  .vision-timeline {
+    grid-template-columns: 1fr;
+    padding-top: 0.5rem;
+    padding-left: 2.25rem;
+    gap: 2.35rem;
+  }
+
+  .vision-timeline__track {
+    top: 10px;
+    bottom: 24px;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .vision-timeline__fill {
+    transform-origin: top center;
+    transform: scaleY(var(--vision-p, 0));
+  }
+
+  .timeline-node__dot {
+    position: absolute;
+    left: -2.25rem;
+    top: 0.35rem;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-story {
+    height: 195vh;
+  }
+
+  .hero-hotspots,
+  .hero-scene-rail {
+    display: none;
+  }
+
+  /* Carrusel horizontal táctil para el tríptico del concepto en móvil */
+  .triptych {
+    min-height: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .triptych::-webkit-scrollbar {
+    display: none;
+  }
+
+  .triptych-panel,
+  .triptych-panel:hover,
+  .triptych-panel.is-expanded {
+    flex: 0 0 84vw;
+    min-height: 390px;
+    scroll-snap-align: start;
+    padding: 1.45rem;
+  }
+
+  .exhibition-poster,
+  .exhibition-poster.span-hero-wide,
+  .exhibition-poster.span-tall,
+  .exhibition-poster.span-wide {
+    grid-column: span 12;
+    min-height: 390px;
+  }
+
+  .lab-plate-wrap {
+    max-width: 290px;
+  }
+
+  .lab-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .lab-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lab-tab {
+    flex: 0 0 auto;
+  }
+
+  .lab-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chefs-lookbook {
+    grid-template-columns: 1fr;
+  }
+
+  .space-collage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 260px 210px 210px;
+  }
+
+  .collage-tile--tall {
+    grid-row: auto;
+  }
+
+  .minimal-form {
+    grid-template-columns: 1fr;
+  }
+
+  .exhibition-pass__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-story {
+    height: auto;
+  }
+
+  .hero-sticky {
+    position: relative;
+    height: auto;
+    min-height: 92svh;
+    padding-block: 7rem 4rem;
+  }
+
+  .hero-beat {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .hero-beat:not(:first-child) {
+    display: none;
+  }
+
+  .vision-timeline {
+    --vision-p: 1;
+  }
+
+  .timeline-node {
+    opacity: 1;
+    transform: none;
+  }
+}

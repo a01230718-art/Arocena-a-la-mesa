@@ -1,0 +1,478 @@
+/* ============================================================================
+   AROCENA A LA MESA — Visor Inmersivo de Exposición y Tarjetas de Platillo (v2)
+   ============================================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(10, 10, 10, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: clamp(0.75rem, 2.2vw, 2rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-base) var(--ease-expo);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.edition-modal {
+  width: 100%;
+  max-width: 1180px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-ivory-bright);
+  color: var(--color-charcoal);
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: translateY(20px) scale(0.99);
+  transition: transform var(--t-base) var(--ease-expo);
+}
+
+.modal-backdrop.is-open .edition-modal {
+  transform: translateY(0) scale(1);
+}
+
+.edition-modal__hero {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background-color: var(--edition-surface, var(--color-charcoal));
+  color: #ffffff;
+}
+
+.edition-modal__hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+}
+
+.edition-modal__hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.35) 0%, rgba(15, 15, 15, 0.94) 100%);
+}
+
+.edition-modal__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 4;
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(15, 15, 15, 0.78);
+  border: 1px solid rgba(244, 241, 234, 0.25);
+  color: #ffffff;
+  font-family: var(--font-cond);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.edition-modal__close:hover {
+  background-color: var(--edition-accent, var(--color-burgundy));
+  border-color: transparent;
+}
+
+.edition-modal__hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.edition-modal__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.edition-modal__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.edition-modal__subtitle {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  color: var(--color-sand);
+}
+
+.edition-modal__body {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.edition-modal__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--hairline-light);
+  margin-bottom: 2.5rem;
+}
+
+.edition-modal__story h3,
+.edition-modal__menu-head h3 {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.03em;
+  color: var(--color-charcoal);
+}
+
+.edition-modal__story p {
+  margin: 0 0 1.15rem;
+  font-size: 0.98rem;
+  color: var(--text-dark-muted);
+}
+
+.edition-modal__inspiration {
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-ivory);
+  border-left: 3px solid var(--edition-accent, var(--color-burgundy));
+}
+
+.edition-modal__inspiration span {
+  display: block;
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--edition-accent, var(--color-burgundy));
+  margin-bottom: 0.25rem;
+}
+
+.edition-modal__specs {
+  border-radius: var(--radius-md);
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory-bright);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--hairline-dark);
+  font-size: 0.88rem;
+}
+
+.spec-row span {
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.spec-row strong {
+  text-align: right;
+  font-weight: 600;
+}
+
+.edition-modal__includes {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-light-muted);
+}
+
+.edition-modal__includes li + li {
+  margin-top: 0.3rem;
+}
+
+.edition-modal__cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* Menú de degustación — Tarjetas fotográficas editoriales */
+.edition-modal__menu-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.course-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.course-tab {
+  padding: 0.56rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-light-strong);
+  background-color: transparent;
+  color: var(--color-charcoal);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast) ease;
+}
+
+.course-tab:hover {
+  border-color: var(--edition-accent, var(--color-burgundy));
+}
+
+.course-tab.is-active {
+  background-color: var(--edition-accent, var(--color-burgundy));
+  border-color: var(--edition-accent, var(--color-burgundy));
+  color: #ffffff;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.dish-card {
+  border-radius: var(--radius-md);
+  background-color: var(--color-ivory);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-base) var(--ease-expo), box-shadow var(--t-base) ease;
+}
+
+.dish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.dish-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+}
+
+.dish-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-expo);
+}
+
+.dish-card:hover .dish-card__media img {
+  transform: scale(1.06);
+}
+
+.dish-card__art-tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+}
+
+.dish-card__price-pill {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+}
+
+.dish-card__body {
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.dish-card__course {
+  font-family: var(--font-cond);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--edition-accent, var(--color-burgundy));
+}
+
+.dish-card__title {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.dish-card__ingredients {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-dark-muted);
+  flex: 1;
+}
+
+.dish-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--hairline-light);
+}
+
+.dish-card__chef {
+  font-size: 0.78rem;
+  color: var(--text-dark-muted);
+}
+
+.dish-card__chef strong {
+  display: block;
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+
+/* Submodal «Descubrir platillo» */
+.dish-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 145;
+  background-color: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.15rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-fast) ease;
+}
+
+.dish-detail-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dish-detail-modal {
+  width: 100%;
+  max-width: 780px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory-bright);
+  box-shadow: var(--shadow-float);
+}
+
+.dish-detail-modal__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.dish-detail-modal__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dish-detail-modal__body {
+  padding: 1.85rem;
+}
+
+.dish-detail-modal__title {
+  margin: 0.45rem 0 0.7rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.dish-detail-modal__story {
+  font-size: 0.96rem;
+  color: var(--text-light-muted);
+  margin: 0 0 1.25rem;
+}
+
+.dish-detail-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--hairline-dark);
+  border-bottom: 1px solid var(--hairline-dark);
+  margin-bottom: 1.25rem;
+}
+
+.dish-detail-modal__meta span {
+  display: block;
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+  margin-bottom: 0.25rem;
+}
+
+.dish-detail-modal__meta p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Toast flotante */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 160;
+  background-color: var(--color-charcoal-deep);
+  color: var(--color-ivory-bright);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.3rem;
+  max-width: 360px;
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: all var(--t-base) var(--ease-expo);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .edition-modal__overview,
+  .dish-grid,
+  .dish-detail-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+/* ============================================================================
+   AROCENA A LA MESA — Tokens de Diseño Contemporáneo (v2)
+   Manrope (Display/UI) + Instrument Serif (Acento editorial) + Barlow Condensed
+   ============================================================================ */
+
+:root {
+  /* Paleta base curatorial */
+  --color-charcoal: #171717;
+  --color-charcoal-deep: #0F0F0F;
+  --color-charcoal-elevated: #21201E;
+  --color-burgundy: #54242C;
+  --color-burgundy-bright: #7A2F3D;
+  --color-ivory: #E9E5DC;
+  --color-ivory-bright: #F4F1EA;
+  --color-sand: #D7C5A5;
+  --color-olive: #A6A078;
+  --color-olive-deep: #6C6848;
+
+  /* Superficies y transparencias sutiles (menos líneas rígidas, más atmósfera) */
+  --surface-glass-dark: rgba(23, 23, 23, 0.72);
+  --surface-glass-light: rgba(244, 241, 234, 0.78);
+  --hairline-dark: rgba(233, 229, 220, 0.14);
+  --hairline-dark-strong: rgba(233, 229, 220, 0.28);
+  --hairline-light: rgba(23, 23, 23, 0.11);
+  --hairline-light-strong: rgba(23, 23, 23, 0.24);
+
+  /* Texto */
+  --text-dark: #171717;
+  --text-dark-muted: rgba(23, 23, 23, 0.64);
+  --text-light: #F4F1EA;
+  --text-light-muted: rgba(244, 241, 234, 0.7);
+
+  /* Sistema tipográfico contemporáneo */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-cond: 'Barlow Condensed', 'Manrope', sans-serif;
+
+  /* Escala y retícula */
+  --container-max: 1380px;
+  --gutter: clamp(1.15rem, 3.8vw, 3.5rem);
+  --section-py: clamp(4.5rem, 8.5vw, 8.5rem);
+
+  /* Radios modernos y sombras cinematográficas */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-float: 0 28px 70px rgba(0, 0, 0, 0.34);
+  --shadow-soft: 0 18px 44px rgba(23, 23, 23, 0.08);
+
+  /* Curvas fluidas estilo Apple */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --t-fast: 220ms;
+  --t-base: 460ms;
+  --t-slow: 820ms;
+}

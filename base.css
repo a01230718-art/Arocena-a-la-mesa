@@ -1,0 +1,338 @@
+/* ============================================================================
+   AROCENA A LA MESA — Base Contemporánea, Tipografía y Microinteracciones (v2)
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-charcoal-deep);
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  background-color: var(--color-charcoal-deep);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sand);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Secciones con contraste y libertad cromática */
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+}
+
+.surface-dark {
+  background-color: var(--color-charcoal);
+  color: var(--text-light);
+}
+
+.surface-obsidian {
+  background-color: var(--color-charcoal-deep);
+  color: var(--text-light);
+}
+
+.surface-ivory {
+  background-color: var(--color-ivory);
+  color: var(--text-dark);
+}
+
+.surface-ivory-bright {
+  background-color: var(--color-ivory-bright);
+  color: var(--text-dark);
+}
+
+/* Etiquetas condensadas contemporáneas (estilo galería) */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-cond);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.surface-ivory .kicker,
+.surface-ivory-bright .kicker {
+  color: var(--color-burgundy);
+}
+
+.kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Titulares modernos: Manrope dominante + Instrument Serif italic solo como acento */
+.headline-xl {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 0.98;
+  font-size: clamp(2.5rem, 6.2vw, 5.4rem);
+}
+
+.headline-lg {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+}
+
+.headline-xl em,
+.headline-lg em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.12em;
+}
+
+.lead-copy {
+  margin: 1rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--text-light-muted);
+}
+
+.surface-ivory .lead-copy,
+.surface-ivory-bright .lead-copy {
+  color: var(--text-dark-muted);
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+/* Botones táctiles contemporáneos */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform var(--t-fast) var(--ease-expo),
+    background-color var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease,
+    box-shadow var(--t-fast) ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-light {
+  background-color: var(--color-ivory-bright);
+  color: var(--color-charcoal);
+}
+
+.btn-light:hover {
+  background-color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.btn-dark {
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory-bright);
+}
+
+.btn-dark:hover {
+  background-color: #292725;
+}
+
+.btn-burgundy {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory-bright);
+}
+
+.btn-burgundy:hover {
+  background-color: var(--color-burgundy-bright);
+}
+
+.btn-ghost-light {
+  background-color: rgba(244, 241, 234, 0.08);
+  border-color: rgba(244, 241, 234, 0.26);
+  color: var(--color-ivory-bright);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-ghost-light:hover {
+  background-color: var(--color-ivory-bright);
+  color: var(--color-charcoal);
+  border-color: var(--color-ivory-bright);
+}
+
+.btn-ghost-dark {
+  background-color: transparent;
+  border-color: var(--hairline-light-strong);
+  color: var(--color-charcoal);
+}
+
+.btn-ghost-dark:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory-bright);
+  border-color: var(--color-charcoal);
+}
+
+.btn-sm {
+  padding: 0.62rem 1.2rem;
+  font-size: 0.8rem;
+}
+
+/* Badges de estado legibles sobre cualquier fotografía */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pill-badge--dark {
+  background-color: rgba(15, 15, 15, 0.78);
+  color: var(--color-ivory-bright);
+  border: 1px solid rgba(244, 241, 234, 0.18);
+}
+
+.pill-badge--accent {
+  background-color: var(--edition-accent, var(--color-burgundy));
+  color: #ffffff;
+}
+
+.pill-badge--light {
+  background-color: rgba(244, 241, 234, 0.92);
+  color: var(--color-charcoal);
+}
+
+/* Nota discreta (sin apariencia de caja institucional) */
+.micro-disclaimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(23, 23, 23, 0.06);
+  font-size: 0.84rem;
+  color: var(--text-dark-muted);
+  line-height: 1.45;
+}
+
+.surface-dark .micro-disclaimer,
+.surface-obsidian .micro-disclaimer {
+  background-color: rgba(244, 241, 234, 0.06);
+  color: var(--text-light-muted);
+}
+
+.micro-disclaimer strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.surface-dark .micro-disclaimer strong,
+.surface-obsidian .micro-disclaimer strong {
+  color: var(--color-sand);
+}
+
+/* Revelación progresiva fluida al entrar en viewport (segura sin JS) */
+.has-reveal .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--t-slow) var(--ease-expo),
+    transform var(--t-slow) var(--ease-expo);
+}
+
+.has-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 90ms; }
+.reveal-delay-2 { transition-delay: 180ms; }
+.reveal-delay-3 { transition-delay: 260ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
