@@ -669,13 +669,13 @@ const EDITIONS = [
     layoutSpan: 'standard',
     accentColor: '#A68A56',
     surfaceTint: '#1E1B16',
-    artisticTheme: 'Exposiciones vigentes del Museo Arocena',
+    artisticTheme: 'Exposiciones vigentes del museo',
     shortDescription:
       'Formato adaptable en el que cada exposición temporal del museo inspira una cena irrepetible vinculada a sus obras.',
     story:
       'La programación del museo guía la cocina: el equipo del museo y chefs invitados colaboran para crear platillos temporales que existen solo mientras la exposición permanece abierta.',
     artisticInspiration:
-      'Escultura, fotografía, arquitectura y exposiciones temporales del Museo Arocena.',
+      'Escultura, fotografía, arquitectura y exposiciones temporales del museo.',
     chefLabel: null,
     chefNote: 'Asignado según cada exposición temporal',
     eventDate: null,
@@ -1148,7 +1148,7 @@ const SEASONAL_EXPERIENCES = [
     title: 'Exposiciones temporales',
     tagline: 'Menús temporales que viven lo que dura cada muestra.',
     description:
-      'Cada exposición del Museo Arocena puede inspirar una cena única con identidad y platillos propios.',
+      'Cada exposición del museo puede inspirar una cena única con identidad y platillos propios.',
     bgHex: '#1A1C1E',
     accentHex: '#A6A078',
     image: 'assets/images/edition-exposiciones.jpg',
