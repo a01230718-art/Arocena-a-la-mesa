@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AROCENA A LA MESA — El arte también se saborea</title>
+  <meta
+    name="description"
+    content="Cenas temáticas con chefs de La Laguna, inspiradas en el arte, las exposiciones y la cultura del Museo Arocena."
+  />
+
+  <!-- Tipografía contemporánea: Manrope + Instrument Serif (acento) + Barlow Condensed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+</head>
+<body>
+  <!-- Navegación flotante minimalista -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a href="#inicio" class="brand-lockup" aria-label="Arocena a la Mesa — Inicio">
+          <span class="brand-lockup__main">Arocena</span>
+          <span class="brand-lockup__divider" aria-hidden="true"></span>
+          <span class="brand-lockup__accent">a la mesa</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul class="nav-links">
+            <li><a href="#concepto">Concepto</a></li>
+            <li><a href="#ediciones">Ediciones</a></li>
+            <li><a href="#crea-tu-obra">Crea tu obra</a></li>
+            <li><a href="#chefs">Chefs</a></li>
+            <li><a href="#temporadas">Temporadas</a></li>
+            <li><a href="#vision">Visión</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-right">
+          <a href="#reservaciones" class="btn btn-light btn-sm btn-nav-cta">Registrar interés</a>
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+            Menú
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer__close" id="mobile-drawer-close">Cerrar ✕</button>
+    <ul class="mobile-drawer__links">
+      <li><a href="#concepto">Concepto <span>01</span></a></li>
+      <li><a href="#ediciones">Ediciones <span>02</span></a></li>
+      <li><a href="#crea-tu-obra">Crea tu obra <span>03</span></a></li>
+      <li><a href="#chefs">Chefs <span>04</span></a></li>
+      <li><a href="#temporadas">Temporadas <span>05</span></a></li>
+      <li><a href="#vision">Visión <span>06</span></a></li>
+      <li><a href="#reservaciones">Registro de interés <span>07</span></a></li>
+    </ul>
+    <span class="kicker">El arte también se saborea · Propuesta conceptual</span>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         00 · HERO CINEMATOGRÁFICO CON SCROLLYTELLING GASTRONÓMICO
+         ====================================================================== -->
+    <section class="hero-story" id="inicio" aria-label="Inicio — Arocena a la Mesa">
+      <div class="hero-sticky">
+        <div class="hero-stage">
+          <!-- Escena gastronómica principal -->
+          <div class="hero-layer hero-layer--dish">
+            <img
+              src="assets/images/edition-contemporaneo.jpg"
+              alt="Platillo de autor con salsa de jamaica, crujiente de carbón vegetal y brotes frescos sobre plato de piedra"
+            />
+          </div>
+          <!-- Escena final del hero: gesto del chef terminando el platillo -->
+          <div class="hero-layer hero-layer--gesture">
+            <img
+              src="assets/images/chef-demo-2.jpg"
+              alt="Manos de chef pintando una salsa borgoña y colocando flores comestibles sobre cerámica artesanal"
+            />
+          </div>
+          <div class="hero-vignette"></div>
+        </div>
+
+        <!-- Detalles del platillo en la escena intermedia -->
+        <div class="hero-hotspots" aria-hidden="true">
+          <div class="hero-hotspot hotspot-1">
+            <span class="hero-hotspot__dot" style="background-color:#7A2F3D;"></span>
+            <span class="hero-hotspot__text">
+              <strong>Salsa de jamaica</strong>
+              <span>Color natural · #54242C</span>
+            </span>
+          </div>
+          <div class="hero-hotspot hotspot-2">
+            <span class="hero-hotspot__dot" style="background-color:#171717; border:1px solid #D7C5A5;"></span>
+            <span class="hero-hotspot__text">
+              <strong>Crujiente de carbón</strong>
+              <span>Textura ligera</span>
+            </span>
+          </div>
+          <div class="hero-hotspot hotspot-3">
+            <span class="hero-hotspot__dot" style="background-color:#A6A078;"></span>
+            <span class="hero-hotspot__text">
+              <strong>Aceite de hierbas y oliva</strong>
+              <span>Nota fresca</span>
+            </span>
+          </div>
+          <div class="hero-hotspot hotspot-4">
+            <span class="hero-hotspot__dot" style="background-color:#D7C5A5;"></span>
+            <span class="hero-hotspot__text">
+              <strong>Plato de piedra natural</strong>
+              <span>Presentación de autor</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tres escenas narrativas impulsadas por el scroll vertical -->
+        <div class="hero-beats">
+          <div class="hero-beat is-active" data-beat="0">
+            <span class="kicker"><span class="kicker__dot"></span>Propuesta cultural · Museo Arocena</span>
+            <h1 class="hero-wordmark">
+              AROCENA
+              <span class="hero-wordmark__sub">a la mesa</span>
+            </h1>
+            <p class="hero-intro-desc">
+              Cenas temáticas con chefs de La Laguna, inspiradas en el arte, las exposiciones y la cultura.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#ediciones" class="btn btn-light">Explorar ediciones</a>
+              <a href="#concepto" class="btn btn-ghost-light">Descubrir el concepto</a>
+            </div>
+          </div>
+
+          <div class="hero-beat" data-beat="1">
+            <span class="kicker"><span class="kicker__dot"></span>Acto I · Ingredientes, colores y texturas</span>
+            <p class="hero-beat-title">El arte también se <em>saborea</em></p>
+            <p class="hero-beat-sub">
+              Un encuentro entre el arte y la gastronomía donde cada tiempo cuenta una historia diferente.
+            </p>
+          </div>
+
+          <div class="hero-beat" data-beat="2">
+            <span class="kicker"><span class="kicker__dot"></span>Acto II · Hecho para cada noche</span>
+            <p class="hero-beat-title">Cada cena es una <em>exposición</em> temporal</p>
+            <div class="hero-cta-row">
+              <a href="#ediciones" class="btn btn-light">Ver catálogo de ediciones →</a>
+              <a href="#crea-tu-obra" class="btn btn-ghost-light">Probar laboratorio dulce</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicador vertical discreto de escenas (sin texto de instrucción de scroll) -->
+        <div class="hero-scene-rail" role="group" aria-label="Escenas de inicio">
+          <button type="button" class="hero-scene-dot is-active" data-scene-index="0" aria-label="Escena 1">01</button>
+          <button type="button" class="hero-scene-dot" data-scene-index="1" aria-label="Escena 2">02</button>
+          <button type="button" class="hero-scene-dot" data-scene-index="2" aria-label="Escena 3">03</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         01 · EL CONCEPTO — MANIFIESTO + TRÍPTICO FOTOGRÁFICO
+         ====================================================================== -->
+    <section class="section surface-ivory" id="concepto">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>01 · El concepto</span>
+            <h2 class="concept-manifesto">
+              Cada cena es una <em>exposición</em> que se puede saborear
+            </h2>
+          </div>
+          <p class="lead-copy">
+            Tres formatos temporales pensados para iniciar con cenas piloto en espacios autorizados del Museo Arocena. Toca cualquiera para filtrar sus ediciones.
+          </p>
+        </div>
+
+        <div class="triptych reveal" id="concept-triptych"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02 · EDICIONES — MURO DE EXPOSICIONES TEMPORALES
+         ====================================================================== -->
+    <section class="section surface-obsidian" id="ediciones">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>02 · Ediciones temporales</span>
+            <h2 class="headline-lg">Próximas <em>ediciones</em></h2>
+          </div>
+          <p class="lead-copy">
+            Identidad visual, colores y menú diseñado exclusivamente para cada cena. Abre cualquier edición para conocer su historia y sus platillos.
+          </p>
+        </div>
+
+        <div class="filter-strip">
+          <div class="filter-pills" id="editions-filter-pills" role="group" aria-label="Filtrar ediciones"></div>
+          <span class="filter-count" id="editions-filter-count"></span>
+        </div>
+
+        <div class="exhibition-wall" id="editions-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03 · CREA TU OBRA — LABORATORIO CREATIVO GASTRONÓMICO
+         ====================================================================== -->
+    <section class="section surface-ivory" id="crea-tu-obra">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>03 · Laboratorio dulce</span>
+            <h2 class="headline-lg">Crea tu propia <em>obra</em></h2>
+          </div>
+          <p class="lead-copy">
+            Combina bases, salsas, frutas, flores comestibles y texturas para imaginar tu postre y ver cómo cambia al instante.
+          </p>
+        </div>
+
+        <div id="dessert-studio-root"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04 · CHEFS INVITADOS — LOOKBOOK EDITORIAL (PERFILES DEMOSTRATIVOS)
+         ====================================================================== -->
+    <section class="section surface-ivory-bright" id="chefs">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>04 · Chefs invitados</span>
+            <h2 class="headline-lg">El talento de La Laguna también es <em>arte</em></h2>
+          </div>
+          <div class="micro-disclaimer">
+            <span><strong>Perfiles demostrativos:</strong> ejemplos de referencia; no representan chefs ni alianzas confirmadas.</span>
+          </div>
+        </div>
+
+        <div class="chefs-lookbook" id="chefs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05 · TEMPORADAS — ESCENARIO CROMÁTICO INTERACTIVO
+         ====================================================================== -->
+    <section class="section seasons-stage" id="temporadas">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>05 · Calendario cultural</span>
+            <h2 class="headline-lg">Experiencias de <em>temporada</em></h2>
+          </div>
+          <p class="lead-copy">
+            Cada celebración transforma el ambiente, los colores y el menú. Recorre las fechas para descubrir cada propuesta.
+          </p>
+        </div>
+
+        <div id="seasons-interactive-root"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06 · VISIÓN — EVOLUCIÓN DEL PROYECTO CON LÍNEA DE PROGRESO EN SCROLL
+         ====================================================================== -->
+    <section class="section surface-ivory" id="vision">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>06 · Evolución del proyecto</span>
+            <h2 class="headline-lg">De cenas piloto a un <em>posible</em> restaurante</h2>
+          </div>
+          <p class="lead-copy">
+            Un crecimiento paso a paso guiado por la respuesta del público, los costos reales y el cuidado del museo.
+          </p>
+        </div>
+
+        <div class="vision-timeline" id="vision-timeline"></div>
+        <div class="ops-ribbon reveal" id="ops-ribbon"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07 · REGISTRO DE INTERÉS — FORMULARIO MINIMALISTA + PASE CULTURAL
+         ====================================================================== -->
+    <section class="section surface-obsidian" id="reservaciones">
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <span class="kicker"><span class="kicker__dot"></span>07 · Registro de interés</span>
+            <h2 class="headline-lg">Simula tu <em>pase</em> de edición</h2>
+          </div>
+          <p class="lead-copy">
+            Elige una experiencia y deja tus datos para las primeras cenas piloto. No se procesan pagos ni reservaciones reales.
+          </p>
+        </div>
+
+        <div id="booking-simulator-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer contemporáneo -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-big">AROCENA <em>a la mesa</em></p>
+          <p class="lead-copy" style="margin-top:0.65rem; font-size:0.9rem;">
+            Cenas temáticas con chefs de La Laguna, inspiradas en el arte, las exposiciones y la cultura del Museo Arocena.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#concepto">Concepto</a></li>
+          <li><a href="#ediciones">Ediciones</a></li>
+          <li><a href="#crea-tu-obra">Crea tu obra</a></li>
+          <li><a href="#chefs">Chefs</a></li>
+          <li><a href="#temporadas">Temporadas</a></li>
+          <li><a href="#reservaciones">Registro</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>Propuesta conceptual · Sin cobros ni reservaciones vinculantes</span>
+        <span>Arquitectura preparada para Supabase · Vercel Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Detalle de Exposición y Menú de Degustación -->
+  <div
+    class="modal-backdrop"
+    id="edition-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edition-modal-heading"
+    aria-hidden="true"
+  >
+    <div class="edition-modal" id="edition-modal-content"></div>
+  </div>
+
+  <!-- Submodal: Descubrir platillo -->
+  <div
+    class="dish-detail-backdrop"
+    id="dish-detail-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+  >
+    <div class="dish-detail-modal" id="dish-detail-content"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="editorial-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/bundle.js"></script>
+</body>
+</html>
